@@ -10,7 +10,8 @@ trust anchor for decentralized identity.
 - **Reference implementation (Rust):** <https://github.com/solidusnetwork/protocol>
 - **Reference SDK (TypeScript):** [`@solidus-network/sdk`](https://www.npmjs.com/package/@solidus-network/sdk)
 - **Public testnet resolver:** <https://rpc.solidus.network> (JSON-RPC method `solidus_didResolve`)
-- **W3C DID Method Registry submission:** see [w3c/did-extensions](https://github.com/w3c/did-extensions/pulls) (pending)
+- **Conformance test vectors:** <https://github.com/solidusnetwork/solidus-test-vectors> — 12 runnable vectors + a reference runner
+- **W3C DID Method Registry:** **registered** — listed at [w3.org/TR/did-extensions-methods](https://www.w3.org/TR/did-extensions-methods/) ([PR #713](https://github.com/w3c/did-extensions/pull/713), merged 2026-07-04)
 
 ## DID at a glance
 
@@ -53,6 +54,29 @@ const { didDocument, didDocumentMetadata } =
     'did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj',
   );
 ```
+
+## Conformance
+
+A method specification that cannot be checked is a document, not a standard. If you are implementing
+`did:solidus` in another language, do not take this text — or our code — on trust:
+
+```sh
+git clone https://github.com/solidusnetwork/solidus-test-vectors
+cd solidus-test-vectors/runner
+npm install && npm run build
+node dist/cli.js ../test-vectors
+```
+
+12 vectors cover identifier construction (`HASH160`, public key → address → `did:solidus:<network>:<address>`),
+the create/resolve/deactivate operation shapes, BBS+ selective disclosure, and credential bundles. The JSON
+files are the interop surface; the runner is one implementation of them, included only so you have something
+to compare against.
+
+**Two of the suites are negative cases**, and they matter as much as the positive ones: an implementation
+that accepts a tampered proof passes every happy-path vector and is still broken.
+
+Every vector records the command that produced it, and all key material in them is synthetic and
+self-describing — nothing there grants access to any deployment.
 
 ## Versioning
 
