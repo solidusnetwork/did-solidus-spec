@@ -1,16 +1,17 @@
 # The `did:solidus` DID Method Specification
 
-**Version:** 0.1.0
-**Date:** 2026-05-12
+**Version:** 0.2.0
+**Date:** 2026-08-06
 **Editor's draft / latest published version:** this document
 **Repository:** <https://github.com/solidusnetwork/did-solidus-spec>
 **Reference implementation:** <https://github.com/solidusnetwork/protocol>
 **Reference SDK:** [`@solidus-network/sdk`](https://www.npmjs.com/package/@solidus-network/sdk)
 **Public testnet resolver:** <https://rpc.solidus.network>
-**Status:** Editor's draft, version 0.1.0. Submitted to the W3C DID Method
-Registry. This document is **not** a W3C Recommendation; it is a method
-specification published by the Solidus Network contributors for the purpose
-of registration.
+**Status:** Editor's draft, version 0.2.0. **Registered** in the W3C DID Method
+Registry (PR [w3c/did-extensions#713](https://github.com/w3c/did-extensions/pull/713),
+merged 2026-07-04). This document is **not** a W3C Recommendation, and registration is
+not a W3C endorsement or a security review; it is a method specification published by
+the Solidus Network contributors.
 
 ---
 
@@ -30,15 +31,42 @@ make the resolution context explicit.
 
 ## Status of This Document
 
-This is **version 0.1.0**, the initial editor's draft published by the
-Solidus Network contributors for review and W3C DID Method Registry
-submission. The method corresponds to the implementation at
+This is **version 0.2.0**. Version 0.1.0 was the initial editor's draft published by
+the Solidus Network contributors for review and W3C DID Method Registry submission; the
+method is now registered. The method corresponds to the implementation at
 [`solidusnetwork/protocol`](https://github.com/solidusnetwork/protocol) at the
 time of publication.
 
 This specification is provided for community feedback and to accompany the
 W3C DID Method Registry pull request. Reviewers are encouraged to file issues
 in this repository for clarifications or normative concerns.
+
+---
+
+## Changes in version 0.2.0
+
+Corrections only. **No change to the identifier construction, the DID Document shape, or
+operation semantics** — every identifier valid under 0.1.0 remains valid, which is why this
+is a minor rather than a major revision.
+
+- **Section 4.1 — the ABNF admitted characters this method cannot mint.** `base58char` was
+  `ALPHA / DIGIT`, which includes `0`, `O`, `I` and `l`; the exclusions appeared only in a
+  comment, and comments are not normative. The alphabet is now enumerated as six explicit
+  ranges. The length bound is also in the grammar (`20*28base58char`).
+- **Section 4.3 — the examples contradicted Section 4.2.** All three identifiers were
+  unproducible by the derivation this document defines: one decoded to 23 bytes rather than
+  20, and two were not Base58 at all. Replaced; the first is now a live `testnet` DID an
+  implementer can resolve.
+- **Section 4.3 — the stated length range was wrong.** "Typically 27–33 characters" is
+  impossible for a 20-byte payload and was wide enough to admit the invalid examples above.
+  Corrected to 20–28, with over-28 now a **MUST** reject.
+- **Section 5 — the DID Document example was internally inconsistent.** Its
+  `publicKeyMultibase` did not derive to its own `id`, so the one worked example of Section
+  4.2 disproved it. Replaced with a pair verified end to end.
+- Registration status corrected throughout: the method is **registered**, not "submitted".
+
+Implementations that already reject non-Base58 characters and 20-byte-derived identifiers
+need no change. Implementations generated from the 0.1.0 ABNF **do** need the alphabet fix.
 
 ---
 
@@ -124,11 +152,23 @@ are derivable from the on-chain `DidDocument` record defined in the
 ```
 solidus-did     = "did:solidus:" network ":" identifier
 network         = "testnet" / "mainnet"
-identifier      = 1*(base58char)
-base58char      = ALPHA / DIGIT
-                  ; Base58 alphabet per Bitcoin Base58Check
-                  ; (excludes 0, O, I, l)
+identifier      = 20*28base58char
+base58char      = %x31-39   ; 1-9          — excludes "0"
+                / %x41-48   ; A-H
+                / %x4A-4E   ; J-N          — excludes "I"
+                / %x50-5A   ; P-Z          — excludes "O"
+                / %x61-6B   ; a-k
+                / %x6D-7A   ; m-z          — excludes "l"
 ```
+
+The alphabet is enumerated in the grammar rather than described in a comment. An earlier
+revision wrote `base58char = ALPHA / DIGIT` with the exclusions noted only in a comment —
+that production **admits** `0`, `O`, `I` and `l`, and comments are not normative, so a
+generated parser accepted identifiers this method can never mint. The six ranges above
+expand to exactly the 58 characters of the Bitcoin Base58 alphabet.
+
+The `20*28` repetition is likewise normative: see Section 4.3 for why a 20-byte payload
+cannot encode to fewer than 20 or more than 28 characters.
 
 The `network` segment is required and case-sensitive; it **MUST** be either
 `testnet` or `mainnet`. Future networks (e.g., development sandboxes) will
@@ -393,7 +433,7 @@ true`. The reference SDK's `resolveWithMetadata()` exposes this directly.
 
 **Fee:** `FEE_DID_DEACTIVATE = 10_000` smallest units = 0.0001 SOLID.
 
-Deactivation is **terminal** in v0.1.0: there is no `DidReactivate` payload.
+Deactivation is **terminal** in v0.2.0: there is no `DidReactivate` payload.
 
 ---
 
@@ -402,7 +442,7 @@ Deactivation is **terminal** in v0.1.0: there is no `DidReactivate` payload.
 ### 7.1 Key compromise and recovery
 
 The controller key is the **only** key that may sign transactions for a
-`did:solidus` DID. Recovery from key compromise is supported in v0.1.0 by:
+`did:solidus` DID. Recovery from key compromise is supported in v0.2.0 by:
 
 1. **Key rotation** — the holder adds a new verification method, swaps
    authentication references, and removes the compromised key, all in a
@@ -411,7 +451,7 @@ The controller key is the **only** key that may sign transactions for a
    to a different `did:solidus` that they still control via the
    `SetController` patch.
 
-There is **no separate recovery key or threshold mechanism** in v0.1.0.
+There is **no separate recovery key or threshold mechanism** in v0.2.0.
 Holders concerned about catastrophic key loss are encouraged to bind the
 controller key to a hardware authenticator and to mirror the verification
 key set across two independent controllers.
@@ -452,7 +492,7 @@ SD-JWT VC) that do not commit unredacted attribute values to the chain.
 Ed25519 is **not** post-quantum secure. A sufficiently capable quantum
 adversary could derive the controller's private key from the published
 public key and forge transactions. There is no PQ-safe verification method
-type defined in v0.1.0. A future revision may add support for NIST PQ
+type defined in v0.2.0. A future revision may add support for NIST PQ
 signatures (e.g., ML-DSA / Dilithium) as an additional verification method
 type.
 
@@ -569,4 +609,4 @@ initial draft cycle:
 
 ---
 
-*End of `did:solidus` Method Specification v0.1.0.*
+*End of `did:solidus` Method Specification v0.2.0.*

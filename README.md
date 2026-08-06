@@ -6,7 +6,7 @@ method. `did:solidus` is anchored on the
 Tolerant layer-1 blockchain implemented in Rust and purpose-built as a
 trust anchor for decentralized identity.
 
-- **Specification:** [`SPEC.md`](./SPEC.md) — v0.1.0 (editor's draft)
+- **Specification:** [`SPEC.md`](./SPEC.md) — v0.2.0 (editor's draft)
 - **Reference implementation (Rust):** <https://github.com/solidusnetwork/protocol>
 - **Reference SDK (TypeScript):** [`@solidus-network/sdk`](https://www.npmjs.com/package/@solidus-network/sdk)
 - **Public testnet resolver:** <https://rpc.solidus.network> (JSON-RPC method `solidus_didResolve`)
