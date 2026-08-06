@@ -16,8 +16,8 @@ trust anchor for decentralized identity.
 ## DID at a glance
 
 ```
-did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj
-└─ did ─┘└ method ┘└ network ┘└──── identifier ────┘
+did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK
+└─ did ─┘└ method ┘└ network ┘└── identifier ──┘
 ```
 
 - **Network:** `testnet` (production today) or `mainnet` (reserved for
@@ -39,7 +39,7 @@ curl -s -X POST https://rpc.solidus.network \
     "jsonrpc": "2.0",
     "id": 1,
     "method": "solidus_didResolve",
-    "params": ["did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj"]
+    "params": ["did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK"]
   }'
 ```
 
@@ -48,11 +48,21 @@ Or via the TypeScript SDK:
 ```ts
 import { createSdk } from '@solidus-network/sdk';
 
-const sdk = createSdk({ mode: 'testnet' });
-const { didDocument, didDocumentMetadata } =
-  await sdk.did.resolveWithMetadata(
-    'did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj',
-  );
+const sdk = createSdk({ mode: 'testnet', rpcUrl: 'https://rpc.solidus.network' });
+
+// resolveWithMetadata is chain-mode only, so it is optional on the SDK surface
+// (undefined in stub mode) — guard it, or TypeScript rejects the call.
+if (sdk.did.resolveWithMetadata) {
+  const { didDocument, didDocumentMetadata } =
+    await sdk.did.resolveWithMetadata(
+      'did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK',
+    );
+}
+
+// did.resolve() is always available and returns the document or null.
+const didDocument = await sdk.did.resolve(
+  'did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK',
+);
 ```
 
 ## Conformance

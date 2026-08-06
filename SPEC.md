@@ -154,14 +154,20 @@ method. Additional verification methods may be added later via `DidUpdate`
 ### 4.3 Examples
 
 ```
-did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj
-did:solidus:testnet:1A2bZ3pQ4rS5tU6vW7xY8zA9bC0dE1fG
-did:solidus:mainnet:9zXyW8vU7tS6rQ5pN4mL3kJ2hG1fD0cB
+did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK
+did:solidus:testnet:2LMbj1WuQTevnURF3XjfiUKFpZwp
+did:solidus:mainnet:UE7UQ89XcBPpn6FadzLN3FuXbJC
 ```
 
-The Base58 segment has variable length (typically 27–33 characters for a
-20-byte payload) and contains no checksum. Implementations resolving DIDs
-**MUST** treat the identifier as opaque after syntactic validation.
+The first example above is a live `testnet` DID: resolving it against
+`https://rpc.solidus.network` returns a DID Document, so an implementer can check agreement
+against a real one rather than against this prose.
+
+The Base58 segment has variable length and contains no checksum. A 20-byte payload encodes to
+**20–28 characters** — 28 is the ceiling (all-`0xFF`), 20 the floor (all-zero, encoded as twenty
+`1`s); real BLAKE3-derived identifiers land at 26–28. An identifier longer than 28 characters
+cannot have come from a 20-byte payload and **MUST** be rejected. Implementations resolving DIDs
+**MUST** otherwise treat the identifier as opaque after syntactic validation.
 
 ---
 
@@ -202,25 +208,25 @@ producing the W3C document.
     "https://www.w3.org/ns/did/v1",
     "https://w3id.org/security/suites/ed25519-2020/v1"
   ],
-  "id": "did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj",
-  "controller": "did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj",
+  "id": "did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK",
+  "controller": "did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK",
   "verificationMethod": [
     {
-      "id": "did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj#key-0",
+      "id": "did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK#key-0",
       "type": "Ed25519VerificationKey2020",
-      "controller": "did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj",
-      "publicKeyMultibase": "z6MkpTHR8VNsBxYAAWHut2Geadd9jSshdcFfeUbe5gYdJWsa"
+      "controller": "did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK",
+      "publicKeyMultibase": "z6MksJkSYww1S8ToMqhHc8NAo7gaksTC5KY2ssTx8FBRs9fs"
     }
   ],
   "authentication": [
-    "did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj#key-0"
+    "did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK#key-0"
   ],
   "assertionMethod": [
-    "did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj#key-0"
+    "did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK#key-0"
   ],
   "service": [
     {
-      "id": "did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj#linked-domain",
+      "id": "did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK#linked-domain",
       "type": "LinkedDomains",
       "serviceEndpoint": "https://example.com"
     }
@@ -323,7 +329,7 @@ Solidus has no historical resolution (consistent with `did:web` and
   "jsonrpc": "2.0",
   "id": 1,
   "method": "solidus_didResolve",
-  "params": ["did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj"]
+  "params": ["did:solidus:testnet:26Dq4iaJUhcbCvxWSQyNP1WubWQK"]
 }
 ```
 
