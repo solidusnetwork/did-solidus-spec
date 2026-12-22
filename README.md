@@ -7,7 +7,8 @@ Tolerant layer-1 blockchain implemented in Rust and purpose-built as a
 trust anchor for decentralized identity.
 
 - **Specification:** [`SPEC.md`](./SPEC.md) — v0.2.0 (editor's draft)
-- **Reference implementation (Rust):** <https://github.com/solidusnetwork/protocol>
+- **Reference resolver:** [`uni-resolver-driver-did-solidus`](https://github.com/solidusnetwork/uni-resolver-driver-did-solidus) (Universal Resolver driver)
+- **Conformance vectors:** [`solidus-test-vectors`](https://github.com/solidusnetwork/solidus-test-vectors)
 - **Reference SDK (TypeScript):** [`@solidus-network/sdk`](https://www.npmjs.com/package/@solidus-network/sdk)
 - **Public testnet resolver:** <https://rpc.solidus.network> (JSON-RPC method `solidus_didResolve`)
 - **Conformance test vectors:** <https://github.com/solidusnetwork/solidus-test-vectors> — 12 runnable vectors + a reference runner
@@ -100,8 +101,8 @@ links to a tagged version of `SPEC.md` for content-integrity-protection.
 
 We welcome issue reports and pull requests on this repository. For
 normative concerns or interoperability questions, please file an issue
-before opening a PR. Implementer questions are best raised on the
-[Solidus Network discussions board](https://github.com/solidusnetwork/protocol/discussions).
+before opening a PR. Implementer questions are welcome as
+[issues on this repository](https://github.com/solidusnetwork/did-solidus-spec/issues).
 
 ## License
 

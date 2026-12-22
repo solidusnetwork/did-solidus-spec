@@ -4,7 +4,8 @@
 **Date:** 2026-08-06
 **Editor's draft / latest published version:** this document
 **Repository:** <https://github.com/solidusnetwork/did-solidus-spec>
-**Reference implementation:** <https://github.com/solidusnetwork/protocol>
+**Reference resolver:** [`uni-resolver-driver-did-solidus`](https://github.com/solidusnetwork/uni-resolver-driver-did-solidus) (Universal Resolver driver)
+**Conformance vectors:** [`solidus-test-vectors`](https://github.com/solidusnetwork/solidus-test-vectors)
 **Reference SDK:** [`@solidus-network/sdk`](https://www.npmjs.com/package/@solidus-network/sdk)
 **Public testnet resolver:** <https://rpc.solidus.network>
 **Status:** Editor's draft, version 0.2.0. **Registered** in the W3C DID Method
@@ -33,9 +34,9 @@ make the resolution context explicit.
 
 This is **version 0.2.0**. Version 0.1.0 was the initial editor's draft published by
 the Solidus Network contributors for review and W3C DID Method Registry submission; the
-method is now registered. The method corresponds to the implementation at
-[`solidusnetwork/protocol`](https://github.com/solidusnetwork/protocol) at the
-time of publication.
+method is now registered. The method corresponds to the Solidus Network node implementation at the time of
+publication. The node source is not public; the public resolver, SDK and conformance
+vectors in Section 8 exercise the same behaviour.
 
 This specification is provided for community feedback and to accompany the
 W3C DID Method Registry pull request. Reviewers are encouraged to file issues
@@ -116,8 +117,8 @@ This specification defines normative requirements on:
 - The semantics of CRUD operations (Section 6).
 
 A conforming implementation **MUST** produce DID Documents whose properties
-are derivable from the on-chain `DidDocument` record defined in the
-[`solidus-txns` crate](https://github.com/solidusnetwork/protocol/blob/main/crates/solidus-txns/src/did.rs).
+are derivable from the on-chain `DidDocument` record described in Section 5 and
+returned by `solidus_didResolve` (Section 6.2).
 
 ---
 
@@ -522,11 +523,11 @@ requires colluding ≥ 1/3 of the committee.
 
 ### 8.1 Rust core (validator + state machine + RPC)
 
-- Repository: <https://github.com/solidusnetwork/protocol>
-- Crates of interest:
-  - [`solidus-txns`](https://github.com/solidusnetwork/protocol/tree/main/crates/solidus-txns) — payload + handler logic
-  - [`solidus-state`](https://github.com/solidusnetwork/protocol/tree/main/crates/solidus-state) — executor, store, state-root computation
-  - [`solidus-rpc`](https://github.com/solidusnetwork/protocol/tree/main/crates/solidus-rpc) — JSON-RPC server, including `solidus_didResolve`
+The node (validator, state machine and the JSON-RPC server that serves
+`solidus_didResolve`) is not public. Its behaviour is exercised in public by:
+
+- [`uni-resolver-driver-did-solidus`](https://github.com/solidusnetwork/uni-resolver-driver-did-solidus): a Universal Resolver driver that resolves against the public testnet.
+- [`solidus-test-vectors`](https://github.com/solidusnetwork/solidus-test-vectors): conformance vectors for DIDs and credentials.
 
 ### 8.2 TypeScript SDK
 
@@ -598,7 +599,7 @@ initial draft cycle:
 
 ### Informative
 
-- Solidus Protocol monorepo: <https://github.com/solidusnetwork/protocol>
+- Solidus Universal Resolver driver: <https://github.com/solidusnetwork/uni-resolver-driver-did-solidus>
 - Solidus testnet RPC: <https://rpc.solidus.network>
 - HotStuff: Yin et al., *HotStuff: BFT Consensus in the Lens of Blockchain*,
   2019.
